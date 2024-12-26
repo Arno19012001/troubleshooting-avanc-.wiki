@@ -35,11 +35,35 @@ Je vais regarder dans le fichier de zone du soa pour voir ce qui est noté.
 
 On peut voir que c'est .7 qui est noté et non .4.
 
+### apache2ctl start et logs : 
+
+Quand j'effectue la commande pour démarrer apache, une erreur apparaît.
+ 
+![image](https://github.com/user-attachments/assets/5febec6c-b0e7-4ef2-9846-39f7aa68315c)
+
+Je vais donc aller voir si il y a un problème dans les logs ou si il manque des répertoires.
+
+![image](https://github.com/user-attachments/assets/251d781d-6ddb-4f6e-878f-683d2efc6095)
+
+![image](https://github.com/user-attachments/assets/453c8e6f-fde9-4ea5-abc3-e5833a86dfa0)
+
+Il semble ne pas y avoir d'erreur en ce qui concerne les logs.
+
+En regardant plus haut, je vois qu'en fait la console affiche qu'il manque plusieurs file ou directory.
+
+![Capture d'écran 2024-12-26 191823](https://github.com/user-attachments/assets/a9bb8799-ced7-416e-b082-ba919e4a9130)
+
+
+
+
+
+
+
 
 ## Description du problème : 
 
 1. Le premier problème concerne le fichier de zone du soa. En effet, il contient une mauvaise adresse IP ce qui rend le serveur web injoignable.
-2. 
+2. Le deuxième problème est que certains dossiers et fichiers sont manquants ce qui empêche le lancement de apache.
 3. 
 4. 
 
@@ -57,8 +81,10 @@ J'effectue également un dig pour voir si maintenant il affiche bien la bonne ad
 
 ![image](https://github.com/user-attachments/assets/1353ed08-c567-4ac3-8ec9-df1eb3bb7e18)
 
+2. Il faut créer les différents dossiers et fichiers avec les commandes données au cours
 
-2. 
+![image](https://github.com/user-attachments/assets/7b0587f0-c8f6-497b-943a-c561f5df1d93)
+
 3. 
 4. 
 
