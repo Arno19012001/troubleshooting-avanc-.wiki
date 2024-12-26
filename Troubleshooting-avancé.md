@@ -53,18 +53,34 @@ En regardant plus haut, je vois qu'en fait la console affiche qu'il manque plusi
 
 ![Capture d'écran 2024-12-26 191823](https://github.com/user-attachments/assets/a9bb8799-ced7-416e-b082-ba919e4a9130)
 
+### L'outil netstat -nltpu : 
 
+Lors du démarrage de apache j'ai pu constater que le service utilisait la loopback au lieu du réseau 192.168.0.0.
 
+![image](https://github.com/user-attachments/assets/c3751bd1-b86b-478f-9c55-51db6a913087)
 
+J'effectue donc un netstat pour confirmer mes soupçons.
 
+![image](https://github.com/user-attachments/assets/6ea70e85-b7ab-4e46-9882-6094066b9119)
 
+On voit que le service fonctionne bien sur l'adresse de loopback ce qui n'est pas bon.
 
+Je vais jeter un oeil dans le fichier ports.conf mais également dans celui de www-woodytoys-lab.conf.
+
+![image](https://github.com/user-attachments/assets/99b1c92e-968c-4d04-8e3a-a24a0e69f259)
+
+![image](https://github.com/user-attachments/assets/3943aa15-7934-43bb-a105-729a263f897f)
+
+On voit que dans les 2 fichiers la loopback est utilisée ce qui n'est pas correct !
 
 ## Description du problème : 
 
 1. Le premier problème concerne le fichier de zone du soa. En effet, il contient une mauvaise adresse IP ce qui rend le serveur web injoignable.
+
 2. Le deuxième problème est que certains dossiers et fichiers sont manquants ce qui empêche le lancement de apache.
-3. 
+
+3. Le service fonctionne sur l'adresse de loopback alors qu'il devrait fonctionner sur celle du réseau 192.168.0.0.
+
 4. 
 
 ## Proposition de solution : 
@@ -81,12 +97,17 @@ J'effectue également un dig pour voir si maintenant il affiche bien la bonne ad
 
 ![image](https://github.com/user-attachments/assets/1353ed08-c567-4ac3-8ec9-df1eb3bb7e18)
 
-2. Il faut créer les différents dossiers et fichiers avec les commandes données au cours
+2. Il faut créer les différents dossiers et fichiers avec les commandes données au cours.
 
 ![image](https://github.com/user-attachments/assets/7b0587f0-c8f6-497b-943a-c561f5df1d93)
 
-3. 
-4. 
+3. Il faut modifier le fichier ports.conf et www-woodytoys-lab.conf. Dans le fichier ports.conf il faut juste enlever la loopback et la remplacer par une *. Il faut également le faire pour les fichiers des VirtualHost.
+
+On fait ensuite un netstat pour vérifier que les changements fonctionnent correctement.
+
+![image](https://github.com/user-attachments/assets/49b4ce86-9bae-4dfe-b4fa-dec1a64d2eb8
+
+On voit que tout est ok maintenant.
 
 
 
