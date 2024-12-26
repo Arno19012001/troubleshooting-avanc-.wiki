@@ -33,6 +33,8 @@ Je vais regarder dans le fichier de zone du soa pour voir ce qui est noté.
 
 ![Capture d'écran 2024-12-26 190208](https://github.com/user-attachments/assets/4c66f812-ee9a-4f43-baca-1b2c5b6b9a1b)
 
+On peut voir que c'est .7 qui est noté et non .4.
+
 
 ## Description du problème : 
 
