@@ -105,7 +105,7 @@ J'effectue également un dig pour voir si maintenant il affiche bien la bonne ad
 
 On fait ensuite un netstat pour vérifier que les changements fonctionnent correctement.
 
-![image](https://github.com/user-attachments/assets/49b4ce86-9bae-4dfe-b4fa-dec1a64d2eb8
+![image](https://github.com/user-attachments/assets/2021e5fc-8b3d-4595-ad37-07c1007c97a4)
 
 On voit que tout est ok maintenant.
 
