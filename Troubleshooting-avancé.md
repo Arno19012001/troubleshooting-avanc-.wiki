@@ -73,6 +73,29 @@ Je vais jeter un oeil dans le fichier ports.conf mais également dans celui de w
 
 On voit que dans les 2 fichiers la loopback est utilisée ce qui n'est pas correct !
 
+### L'outil links : 
+
+Je fais un links http://www.woodytoys.lab.
+
+![image](https://github.com/user-attachments/assets/e7d8879c-65c1-4a9a-a062-1954b31516bc)
+
+Tout se passe correctement la page s'affiche bien. Cependant ce n'est pas le cas avec la commande raccourcie : ```links http://www```. J'ai donc lancé une capture wireshark entre le directeur et le switch.
+
+![Capture d'écran 2024-12-26 200733](https://github.com/user-attachments/assets/6f248f15-6b5a-44a3-aae6-79571b808bc9)
+
+#### Wireshark : 
+
+![Capture d'écran 2024-12-26 200811](https://github.com/user-attachments/assets/2bec8d31-8b24-40fd-874b-e0d8f797c137)
+
+On peut constater qu'il y a un Servor failure. En effet, le client envoie comme requête ```www.woodytoys.tab``` au lieu de ```www.woodytoys.lab```.
+
+Le client directeur utilise surement un fichier resolv.conf qui utilise le nom de domaine woodytoys.tab au lieu du nom woodytoys.lab.
+
+![image](https://github.com/user-attachments/assets/76f04fcb-56d7-46d0-8947-e6e292b23ad6)
+
+En allant dans le fichier on voit que c'est bien ça.
+
+
 ## Description du problème : 
 
 1. Le premier problème concerne le fichier de zone du soa. En effet, il contient une mauvaise adresse IP ce qui rend le serveur web injoignable.
@@ -81,7 +104,7 @@ On voit que dans les 2 fichiers la loopback est utilisée ce qui n'est pas corre
 
 3. Le service fonctionne sur l'adresse de loopback alors qu'il devrait fonctionner sur celle du réseau 192.168.0.0.
 
-4. 
+4. Le poste directeur a un fichier qui a été modifié /etc/resolv.conf. On a l'adresse qui n'est plus woodytoys.lab mais woodytoys.tab se qui empêche d'accéder a la page web avec la commande ```links http://www```
 
 ## Proposition de solution : 
 
@@ -108,6 +131,16 @@ On fait ensuite un netstat pour vérifier que les changements fonctionnent corre
 ![image](https://github.com/user-attachments/assets/2021e5fc-8b3d-4595-ad37-07c1007c97a4)
 
 On voit que tout est ok maintenant.
+
+4. Il faut modifier le fichier ```resolv.conf``` et remplacer tab par lab.
+
+Une fois cela fait on peut réessayer le links raccourci.
+
+![image](https://github.com/user-attachments/assets/9b72a779-9db5-4d20-ace8-6bb1a59f1389)
+
+![image](https://github.com/user-attachments/assets/cd1f807f-c067-4f31-ab5b-865fb75832e7)
+
+Le problème est donc résolu on peut à nouveau accéder au site web interne via le raccourci http://www .
 
 
 
