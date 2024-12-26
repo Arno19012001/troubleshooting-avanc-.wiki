@@ -104,7 +104,7 @@ En allant dans le fichier on voit que c'est bien ça.
 
 3. Le service fonctionne sur l'adresse de loopback alors qu'il devrait fonctionner sur celle du réseau 192.168.0.0.
 
-4. Le poste directeur a un fichier qui a été modifié /etc/resolv.conf. On a l'adresse qui n'est plus woodytoys.lab mais woodytoys.tab se qui empêche d'accéder a la page web avec la commande ```links http://www```
+4. Le poste directeur a un fichier qui a été modifié /etc/resolv.conf. On a l'adresse qui n'est plus woodytoys.lab mais woodytoys.tab ce nous empêche d'accéder à la page web avec la commande ```links http://www```
 
 ## Proposition de solution : 
 
